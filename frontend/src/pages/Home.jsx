@@ -19,7 +19,9 @@ import {
   Database,
   Layout,
   Server,
-  Wrench
+  Wrench,
+  Award,
+  Calendar
 } from 'lucide-react';
 import './Home.css';
 
@@ -49,6 +51,7 @@ const Home = () => {
             <a href="#about">About</a>
             <a href="#skills">Skills</a>
             <a href="#projects">Projects</a>
+            <a href="#certifications">Certifications</a>
             <a href="#education">Education</a>
             <a href="#contact">Contact</a>
           </div>
@@ -235,41 +238,22 @@ const Home = () => {
         </div>
       </Section>
 
+      {/* Certifications Section */}
+      <Section id="certifications" title="Certifications" icon={<Award />}>
+        <div className="certifications-grid">
+          {portfolioData.certifications.map((cert, index) => (
+            <CertificationCard key={cert.id} certification={cert} index={index} />
+          ))}
+        </div>
+      </Section>
+
       {/* Education Section */}
       <Section id="education" title="Education" icon={<GraduationCap />}>
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-        >
-          <Card className="education-card">
-            <div className="education-header">
-              <div>
-                <h3 className="education-degree">{portfolioData.education.degree}</h3>
-                <p className="education-spec">{portfolioData.education.specialization}</p>
-                <p className="education-institution">{portfolioData.education.institution}</p>
-              </div>
-              <div className="education-meta">
-                <div className="cgpa-badge">
-                  <span className="cgpa-label">CGPA</span>
-                  <span className="cgpa-value">{portfolioData.education.cgpa}</span>
-                </div>
-                <p className="education-duration">{portfolioData.education.duration}</p>
-              </div>
-            </div>
-            <div className="coursework-section">
-              <h4 className="coursework-title">Relevant Coursework</h4>
-              <div className="coursework-grid">
-                {portfolioData.education.coursework.map((course, index) => (
-                  <Badge key={index} className="course-badge">
-                    {course}
-                  </Badge>
-                ))}
-              </div>
-            </div>
-          </Card>
-        </motion.div>
+        <div className="education-timeline">
+          {portfolioData.education.map((edu, index) => (
+            <EducationCard key={edu.id} education={edu} index={index} />
+          ))}
+        </div>
       </Section>
 
       {/* Contact Section */}
@@ -492,6 +476,95 @@ const ContactCard = ({ icon, title, value, link, delay }) => {
         <p className="contact-value">{value}</p>
       </Card>
     </motion.a>
+  );
+};
+
+// Certification Card Component
+const CertificationCard = ({ certification, index }) => {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 50, scale: 0.9 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.8, delay: index * 0.2 }}
+      whileHover={{ 
+        y: -8, 
+        transition: { duration: 0.3 }
+      }}
+    >
+      <Card className="certification-card">
+        <div className="certification-icon-wrapper">
+          <Award className="certification-icon" />
+        </div>
+        <h3 className="certification-title">{certification.title}</h3>
+        <p className="certification-issuer">{certification.issuer}</p>
+        <div className="key-skills-section">
+          <h4 className="key-skills-title">Key Skills</h4>
+          <div className="key-skills-grid">
+            {certification.keySkills.map((skill, i) => (
+              <Badge key={i} className="skill-badge-cert">
+                {skill}
+              </Badge>
+            ))}
+          </div>
+        </div>
+      </Card>
+    </motion.div>
+  );
+};
+
+// Education Card Component
+const EducationCard = ({ education, index }) => {
+  return (
+    <motion.div
+      initial={{ opacity: 0, x: -50 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.8, delay: index * 0.2 }}
+    >
+      <Card className="education-card-timeline">
+        <div className="education-timeline-marker">
+          <div className="timeline-dot"></div>
+          {index < 2 && <div className="timeline-line"></div>}
+        </div>
+        <div className="education-content">
+          <div className="education-header-timeline">
+            <div className="education-main-info">
+              <h3 className="education-degree-timeline">{education.degree}</h3>
+              {education.specialization && (
+                <p className="education-spec-timeline">{education.specialization}</p>
+              )}
+              <p className="education-institution-timeline">
+                {education.institution}
+                {education.board && ` | ${education.board}`}
+              </p>
+            </div>
+            <div className="education-meta-timeline">
+              <div className="score-badge">
+                <span className="score-label">{education.scoreType}</span>
+                <span className="score-value">{education.score}</span>
+              </div>
+              <div className="education-year">
+                <Calendar className="year-icon" />
+                <span>{education.duration}</span>
+              </div>
+            </div>
+          </div>
+          {education.coursework && (
+            <div className="coursework-section-timeline">
+              <h4 className="coursework-title-timeline">Relevant Coursework</h4>
+              <div className="coursework-grid-timeline">
+                {education.coursework.map((course, i) => (
+                  <Badge key={i} className="course-badge-timeline">
+                    {course}
+                  </Badge>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </Card>
+    </motion.div>
   );
 };
 

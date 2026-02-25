@@ -91,18 +91,74 @@ export const portfolioData = {
     }
   ],
   
-  education: {
-    degree: "Bachelor of Engineering",
-    specialization: "Electronics & Telecommunication Engineering",
-    institution: "Dr. D. Y. Patil Institute of Technology",
-    duration: "2023 – 2027",
-    cgpa: "8.03 / 10",
-    coursework: [
-      "Data Structures & Algorithms",
-      "Database Management Systems",
-      "Object-Oriented Programming",
-      "Computer Networking",
-      "Software Engineering"
-    ]
-  }
+  education: [
+    {
+      id: 1,
+      degree: "Bachelor of Engineering",
+      specialization: "Electronics & Telecommunication Engineering",
+      institution: "Dr. D. Y. Patil Institute of Technology",
+      duration: "2023 – 2027",
+      score: "8.03 / 10",
+      scoreType: "CGPA",
+      coursework: [
+        "Data Structures & Algorithms",
+        "Database Management Systems",
+        "Object-Oriented Programming",
+        "Computer Networking",
+        "Software Engineering"
+      ]
+    },
+    {
+      id: 2,
+      degree: "12th",
+      specialization: "Science",
+      institution: "SMK Arts Commerce Science College, Girnare, Nashik",
+      board: "MSBSHSE",
+      duration: "2023",
+      score: "81.17 / 100",
+      scoreType: "Percentage"
+    },
+    {
+      id: 3,
+      degree: "10th",
+      specialization: "",
+      institution: "KRT High School Manmad, Manmad",
+      board: "MSBSHSE",
+      duration: "2021",
+      score: "94.20 / 100",
+      scoreType: "Percentage"
+    }
+  ],
+  
+  certifications: [
+    {
+      id: 1,
+      title: "Backend Development",
+      issuer: "Professional Certification",
+      keySkills: [
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "API",
+        "SQL",
+        "DBMS",
+        "Github",
+        "REST",
+        "Middleware",
+        "PostgreSQL"
+      ]
+    },
+    {
+      id: 2,
+      title: "Generative AI",
+      issuer: "AI & ML Certification",
+      keySkills: [
+        "Natural Language Processing",
+        "AI",
+        "LLM (basics)",
+        "Generative AI Fundamentals",
+        "ChatGPT"
+      ]
+    }
+  ]
 };
