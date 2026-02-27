@@ -53,13 +53,18 @@ const Home = () => {
 
   if (loading) {
     return (
-      <div className=\"loading-container\">\n        <Loader2 className=\"loading-spinner\" />\n        <p>Loading portfolio...</p>\n      </div>
+      <div className="loading-container">
+        <Loader2 className="loading-spinner" />
+        <p>Loading portfolio...</p>
+      </div>
     );
   }
 
   if (!portfolioData) {
     return (
-      <div className=\"error-container\">\n        <p>Failed to load portfolio data</p>\n      </div>
+      <div className="error-container">
+        <p>Failed to load portfolio data</p>
+      </div>
     );
   }
 
