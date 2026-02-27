@@ -9,7 +9,7 @@ export const portfolioData = {
     github: "https://github.com/Pratik-kadnor",
     linkedin: "https://www.linkedin.com/in/pratik-kadnor/",
     photo: "https://customer-assets.emergentagent.com/job_a5048651-2fff-4af9-a7e8-eaaf6e646de1/artifacts/cbzbk492_WhatsApp%20Image%202026-02-16%20at%208.32.25%20PM.jpeg",
-    resumeUrl: "#"
+    resumeUrl: "https://customer-assets.emergentagent.com/job_dev-pratik-io/artifacts/fnfalg8p_Pratik_resume%20%284%29.pdf"
   },
   
   about: {
