@@ -1,9 +1,11 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform, useInView } from 'framer-motion';
-import { portfolioData } from '../mock';
+import { fetchPortfolio } from '../services/api';
+import { portfolioData as mockData } from '../mock';
 import { Button } from '../components/ui/button';
 import { Card } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
+import ContactForm from '../components/ContactForm';
 import { 
   Code2, 
   Briefcase, 
@@ -21,14 +23,45 @@ import {
   Server,
   Wrench,
   Award,
-  Calendar
+  Calendar,
+  Loader2
 } from 'lucide-react';
 import './Home.css';
 
 const Home = () => {
+  const [portfolioData, setPortfolioData] = useState(null);
+  const [loading, setLoading] = useState(true);
   const { scrollYProgress } = useScroll();
   const opacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
   const scale = useTransform(scrollYProgress, [0, 0.2], [1, 0.8]);
+
+  useEffect(() => {
+    const loadPortfolio = async () => {
+      try {
+        const data = await fetchPortfolio();
+        setPortfolioData(data);
+      } catch (error) {
+        console.error('Failed to fetch portfolio, using mock data:', error);
+        setPortfolioData(mockData);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadPortfolio();
+  }, []);
+
+  if (loading) {
+    return (
+      <div className=\"loading-container\">\n        <Loader2 className=\"loading-spinner\" />\n        <p>Loading portfolio...</p>\n      </div>
+    );
+  }
+
+  if (!portfolioData) {
+    return (
+      <div className=\"error-container\">\n        <p>Failed to load portfolio data</p>\n      </div>
+    );
+  }
 
   return (
     <div className="portfolio-container">
