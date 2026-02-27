@@ -291,35 +291,50 @@ const Home = () => {
 
       {/* Contact Section */}
       <Section id="contact" title="Get In Touch" icon={<Mail />}>
-        <motion.div
-          className="contact-grid"
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-        >
-          <ContactCard
-            icon={<Mail />}
-            title="Email"
-            value={portfolioData.personal.email}
-            link={`mailto:${portfolioData.personal.email}`}
-            delay={0}
-          />
-          <ContactCard
-            icon={<Github />}
-            title="GitHub"
-            value="@Pratik-kadnor"
-            link={portfolioData.personal.github}
-            delay={0.1}
-          />
-          <ContactCard
-            icon={<Linkedin />}
-            title="LinkedIn"
-            value="Pratik Kadnor"
-            link={portfolioData.personal.linkedin}
-            delay={0.2}
-          />
-        </motion.div>
+        <div className="contact-section-wrapper">
+          <div className="contact-intro">
+            <p className="contact-intro-text">
+              I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision. 
+              Feel free to reach out through the form below or connect with me on social media.
+            </p>
+          </div>
+          
+          <ContactForm />
+          
+          <div className="contact-divider">
+            <span>OR</span>
+          </div>
+          
+          <motion.div
+            className="contact-grid"
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+          >
+            <ContactCard
+              icon={<Mail />}
+              title="Email"
+              value={portfolioData.personal.email}
+              link={`mailto:${portfolioData.personal.email}`}
+              delay={0}
+            />
+            <ContactCard
+              icon={<Github />}
+              title="GitHub"
+              value="@Pratik-kadnor"
+              link={portfolioData.personal.github}
+              delay={0.1}
+            />
+            <ContactCard
+              icon={<Linkedin />}
+              title="LinkedIn"
+              value="Pratik Kadnor"
+              link={portfolioData.personal.linkedin}
+              delay={0.2}
+            />
+          </motion.div>
+        </div>
       </Section>
 
       {/* Footer */}
