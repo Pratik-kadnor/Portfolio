@@ -9,6 +9,8 @@ from pydantic import BaseModel, Field, ConfigDict
 from typing import List
 import uuid
 from datetime import datetime, timezone
+from routes.portfolio import create_portfolio_router
+from routes.contact import create_contact_router
 
 
 ROOT_DIR = Path(__file__).parent
@@ -65,6 +67,12 @@ async def get_status_checks():
             check['timestamp'] = datetime.fromisoformat(check['timestamp'])
     
     return status_checks
+
+# Include portfolio and contact routes
+portfolio_router = create_portfolio_router(db)
+contact_router = create_contact_router(db)
+api_router.include_router(portfolio_router, tags=["Portfolio"])
+api_router.include_router(contact_router, tags=["Contact"])
 
 # Include the router in the main app
 app.include_router(api_router)
