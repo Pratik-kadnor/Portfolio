@@ -25,7 +25,7 @@ def create_contact_router(db: AsyncIOMotorDatabase):
     @router.get("/contact/messages")
     async def get_contact_messages():
         try:
-            messages = await db.contact_messages.find().sort("timestamp", -1).to_list(100)
+            messages = await db.contact_messages.find({}, {"_id": 0}).sort("timestamp", -1).to_list(100)
             return messages
         except Exception as e:
             logger.error(f"Error fetching contact messages: {str(e)}")
